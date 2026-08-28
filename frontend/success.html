@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Successful - Foodie Express</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<section class="success-section">
+    <div class="success-card">
+        <div class="success-icon">✅</div>
+
+        <h1>Order Placed Successfully!</h1>
+        <p>Thank you for choosing <strong>Foodie Express</strong>.</p>
+
+        <hr>
+
+        <p><strong>Order ID:</strong> <span id="displayOrderId">#ORD-58921</span></p>
+        <p><strong>Customer:</strong> <span id="displayCustomerName">Guest Customer</span></p>
+        <p><strong>Phone:</strong> <span id="displayPhone">+91 9876543210</span></p>
+        <p><strong>Food Item:</strong> <span id="displayFoodItem">Margherita Pizza</span></p>
+        <p><strong>Quantity:</strong> <span id="displayQuantity">1</span></p>
+        <p><strong>Status:</strong> <span id="displayStatus" style="color: #2e7d32; font-weight: bold;">Confirmed & Preparing</span></p>
+
+        <br>
+
+        <a href="index.html" class="hero-btn">🏠 Back to Home</a>
+    </div>
+</section>
+
+<script>
+    // Read query parameters passed from index.html form
+    const urlParams = new URLSearchParams(window.location.search);
+    
+    const customer = urlParams.get('customer_name') || sessionStorage.getItem('customer_name');
+    const phone = urlParams.get('phone_number') || sessionStorage.getItem('phone_number');
+    let food = urlParams.get('food_item') || sessionStorage.getItem('food_item');
+    const otherFood = urlParams.get('other_food') || sessionStorage.getItem('other_food');
+    const quantity = urlParams.get('quantity') || sessionStorage.getItem('quantity');
+
+    if (food === 'Other' && otherFood) {
+        food = otherFood;
+    }
+
+    if (customer) document.getElementById('displayCustomerName').textContent = customer;
+    if (phone) document.getElementById('displayPhone').textContent = phone;
+    if (food) document.getElementById('displayFoodItem').textContent = food;
+    if (quantity) document.getElementById('displayQuantity').textContent = quantity;
+
+    // Generate random realistic Order ID
+    const randomOrderId = "ORD-" + Math.floor(100000 + Math.random() * 900000);
+    document.getElementById('displayOrderId').textContent = "#" + (sessionStorage.getItem('order_id') || randomOrderId);
+</script>
+
+</body>
+</html>
