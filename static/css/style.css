@@ -1535,3 +1535,89 @@ SUCCESS PAGE
     border-top:1px solid #ddd;
 
 }
+
+.status-badge{
+
+    display:inline-block;
+
+    padding:4px 14px;
+
+    border-radius:20px;
+
+    font-weight:600;
+
+    font-size:15px;
+
+}
+
+.status-accepted{
+
+    background:#e8f5e9;
+
+    color:#2e7d32;
+
+}
+
+.status-delivered{
+
+    background:#e3f2fd;
+
+    color:#1565c0;
+
+}
+
+.delivery-note{
+
+    color:#666;
+
+    font-size:15px !important;
+
+    margin-top:18px !important;
+
+}
+
+.success-actions{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:14px;
+
+    margin-top:24px;
+
+}
+
+.confirm-btn{
+
+    background:#2e7d32;
+
+    color:white;
+
+    border:none;
+
+    padding:15px 34px;
+
+    border-radius:40px;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    font-family:'Poppins',sans-serif;
+
+}
+
+.confirm-btn:hover{
+
+    background:#1b5e20;
+
+    transform:translateY(-3px);
+
+}

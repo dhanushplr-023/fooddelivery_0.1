@@ -18,9 +18,9 @@
 
     <div class="success-card">
 
-        <div class="success-icon">✅</div>
+        <div class="success-icon">{{ "🎉" if delivery_confirmed else "✅" }}</div>
 
-        <h1>Order Placed Successfully!</h1>
+        <h1>{{ "Delivery Confirmed!" if delivery_confirmed else "Order Accepted!" }}</h1>
 
         <p>Thank you for choosing <strong>Foodie Express</strong>.</p>
 
@@ -32,15 +32,35 @@
 
         <p><strong>Phone:</strong> {{ order.phone_number }}</p>
 
+        <p><strong>Delivery Address:</strong> {{ order.delivery_address }}</p>
+
         <p><strong>Food Item:</strong> {{ order.food_item }}</p>
 
         <p><strong>Quantity:</strong> {{ order.quantity }}</p>
 
-        <p><strong>Status:</strong> {{ order.status }}</p>
+        <p><strong>Status:</strong> <span class="status-badge {{ 'status-delivered' if delivery_confirmed else 'status-accepted' }}">{{ order.status }}</span></p>
 
-        <br>
+        {% if delivery_confirmed %}
+            <p class="delivery-note">Thanks for confirming! A thank-you confirmation email has been sent.</p>
+        {% else %}
+            <p class="delivery-note">We will notify you by email when your order is ready and on the way. Click below once your food arrives:</p>
+        {% endif %}
 
-        <a href="/" class="hero-btn">🏠 Back to Home</a>
+        <div class="success-actions">
+            {% if not delivery_confirmed %}
+            <form action="/confirm-delivery" method="POST">
+                <input type="hidden" name="order_id" value="{{ order.order_id }}">
+                <input type="hidden" name="customer_name" value="{{ order.customer_name }}">
+                <input type="hidden" name="phone_number" value="{{ order.phone_number }}">
+                <input type="hidden" name="delivery_address" value="{{ order.delivery_address }}">
+                <input type="hidden" name="food_item" value="{{ order.food_item }}">
+                <input type="hidden" name="quantity" value="{{ order.quantity }}">
+                <button type="submit" class="confirm-btn">✅ OK, Food Received</button>
+            </form>
+            {% endif %}
+
+            <a href="/" class="hero-btn">🏠 Back to Home</a>
+        </div>
 
     </div>
 
